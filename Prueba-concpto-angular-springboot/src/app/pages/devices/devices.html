@@ -1,0 +1,51 @@
+<div class="devices-container">
+  <h2 class="main-title">Gestión de Dispositivos</h2>
+
+  <section class="list-section">
+    <h3 class="section-title">Todos los dispositivos</h3>
+    
+    <div class="cards-grid">
+      @for (device of devices(); track $index) {
+        <div class="device-card">
+          <h4 class="device-title">{{ device.brand }} {{ device.model }}</h4>
+          <p class="device-detail"><strong>OS:</strong> {{ device.os }}</p>
+          <p class="device-detail"><strong>S/N:</strong> {{ device.serialNumber }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <div class="forms-wrapper">
+    
+    <section class="form-section">
+      <h3 class="section-title">Obtener por Asignación</h3>
+      <form [formGroup]="asignedForm" (ngSubmit)="obtenerDispositivoPorNumeroDeAsignacion()" class="search-form">
+        <input 
+          type="text" 
+          formControlName="id" 
+          placeholder="Número de asignación..."
+          class="custom-input"
+        >
+        <button type="submit" [disabled]="asignedForm.invalid" class="primary-btn">
+          Buscar
+        </button>
+      </form>
+    </section>
+
+    <section class="form-section">
+      <h3 class="section-title">Obtener por Número de Serie</h3>
+      <form [formGroup]="asignedForm" (ngSubmit)="obtenerDispositivoPorNumeroDeSerie()" class="search-form">
+        <input 
+          type="text" 
+          formControlName="id" 
+          placeholder="Número de serie..."
+          class="custom-input"
+        >
+        <button type="submit" [disabled]="asignedForm.invalid" class="primary-btn">
+          Buscar
+        </button>
+      </form>
+    </section>
+
+  </div>
+</div>

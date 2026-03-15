@@ -1,0 +1,84 @@
+<div class="employees-container">
+  <h2 class="main-title">Gestión de Empleados</h2>
+
+  <section class="list-section">
+    <h3 class="section-title">Todos los empleados</h3>
+    
+    <div class="cards-grid">
+      @for (employee of allEmployees(); track $index) {
+        <div class="employee-card">
+          <h4 class="employee-name">{{ employee.name }} {{ employee.surname }}</h4>
+          <p class="employee-detail"><strong>Email:</strong> {{ employee.mail }}</p>
+          <p class="employee-detail"><strong>Tel:</strong> {{ employee.phoneNumber }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <div class="forms-wrapper">
+    
+    <section class="form-section">
+      <h3 class="section-title">Añadir Nuevo Empleado</h3>
+      
+      <form [formGroup]="employeeForm" (ngSubmit)="createEmployee()" class="custom-form vertical-form">
+        
+        <div class="form-group">
+          <label for="name">Nombre *</label>
+          <input id="name" type="text" formControlName="name" placeholder="Ej. Juan" class="custom-input">
+        </div>
+
+        <div class="form-group">
+          <label for="surname">Apellidos *</label>
+          <input id="surname" type="text" formControlName="surname" placeholder="Ej. Pérez" class="custom-input">
+        </div>
+
+        <div class="form-group">
+          <label for="mail_plexus">Email Plexus *</label>
+          <input id="mail_plexus" type="email" formControlName="mailPlexus" placeholder="juan@plexus.com" class="custom-input">
+        </div>
+
+        <div class="form-group">
+          <label for="mail_client">Email Cliente</label>
+          <input id="mail_client" type="email" formControlName="mailClient" placeholder="juan@cliente.com" class="custom-input">
+        </div>
+
+        <div class="form-group row-group">
+          <div class="half-width">
+            <label for="client_id">ID Cliente</label>
+            <input id="client_id" type="text" formControlName="clientId" class="custom-input">
+          </div>
+          <div class="half-width">
+            <label for="phone_sn">S/N del Teléfono</label>
+            <input id="phone_sn" type="text" formControlName="phoneSn" class="custom-input">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone_number">Número de Teléfono</label>
+          <input id="phone_number" type="text" formControlName="phoneNumber" class="custom-input">
+        </div>
+
+        <button type="submit" [disabled]="employeeForm.invalid" class="primary-btn full-width-btn">
+          Crear Empleado
+        </button>
+      </form>
+    </section>
+
+    <section class="form-section delete-section">
+      <h3 class="section-title text-danger">Borrar Empleado por ID</h3>
+      
+      <form [formGroup]="deleteForm" (ngSubmit)="borrarEmpleado()" class="custom-form search-form">
+        <input 
+          type="number" 
+          formControlName="id" 
+          placeholder="Ej. 5"
+          class="custom-input"
+        >
+        <button type="submit" [disabled]="deleteForm.invalid" class="danger-btn">
+          Borrar
+        </button>
+      </form>
+    </section>
+
+  </div>
+</div>

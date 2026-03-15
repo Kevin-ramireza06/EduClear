@@ -1,0 +1,160 @@
+.employees-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+  color: #333;
+}
+
+.main-title {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.section-title {
+  color: #444;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.text-danger {
+  color: #c0392b;
+  border-bottom-color: #fadbd8;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.employee-card {
+  background-color: #fff;
+  border-left: 4px solid #27ae60;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.employee-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.12);
+}
+
+.employee-name {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+  font-size: 1.15rem;
+}
+
+.employee-detail {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.forms-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.form-section {
+  flex: 2; 
+  min-width: 300px;
+  background-color: #f8f9fa;
+  padding: 25px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.delete-section {
+  flex: 1; 
+  background-color: #fdf2f2; 
+  border-color: #fadbd8;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  box-sizing: border-box; 
+  transition: border-color 0.2s;
+}
+
+.custom-input:focus {
+  border-color: #27ae60;
+  outline: none;
+}
+
+.row-group {
+  display: flex;
+  gap: 15px;
+}
+
+.half-width {
+  flex: 1;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.primary-btn, .danger-btn {
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.primary-btn {
+  background-color: #27ae60; 
+}
+
+.primary-btn:hover:not([disabled]) {
+  background-color: #219653;
+}
+
+.danger-btn {
+  background-color: #e74c3c;
+}
+
+.danger-btn:hover:not([disabled]) {
+  background-color: #c0392b;
+}
+
+.full-width-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+button[disabled] {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
